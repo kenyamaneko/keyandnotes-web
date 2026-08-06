@@ -18,3 +18,7 @@ Key and Notes が公開する各アプリのプライバシーポリシー・app
 - 対象アプリの追加・削除
 - 問い合わせ先・運営者名義の変更
 - AdMobのpublisher ID変更(`app-ads.txt`)
+
+## 未照合の項目
+
+`app-ads.txt`の内容はAndroidManifest/Info.plistで確認したpublisher ID(`pub-9463969788142861`)から組み立てた標準形式であり、AdMobコンソールの「アプリ広告掲載」画面に表示される行とは未照合。差異があればコンソール側の表示をそのまま採用する。
