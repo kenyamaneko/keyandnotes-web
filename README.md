@@ -1,13 +1,21 @@
-# keyandnotes-privacy
+# keyandnotes-web
 
-Key and Notes が公開する各アプリのプライバシーポリシー・app-ads.txt・サポートページを配信する GitHub Pages サイト。カスタムドメイン `keyandnotes.com`(`CNAME`)で配信する。
+Key and Notes のブランドサイト・app-ads.txt・各アプリのプライバシーポリシー・サポートページを配信する Firebase Hosting サイト(プロジェクト: `keyandnotes-web`)。カスタムドメイン `keyandnotes.com` で配信する。
 
+- ブランドトップページ: https://keyandnotes.com/ (準備中の暫定ページ)
 - app-ads.txt: https://keyandnotes.com/app-ads.txt
 - Urahack サポート: https://keyandnotes.com/urahack/
 - Urahack Free プライバシーポリシー: https://keyandnotes.com/urahack/free/privacy/
 - Urahack Pro プライバシーポリシー: https://keyandnotes.com/urahack/pro/privacy/
-- 本文は各 `index.html` に直接記述する(Jekyll未使用、`.nojekyll`で無効化)
+- 公開ディレクトリは `public/`。本文は各 `index.html` に直接記述する
 - アプリごとに収集情報が異なるため、プライバシーポリシーはアプリ単位のページに分けている(統合ドキュメントにしない)
+
+## デプロイ
+
+```bash
+firebase login   # 初回のみ
+firebase deploy --only hosting
+```
 
 ## 更新時の注意
 
