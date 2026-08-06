@@ -3,7 +3,7 @@
 Key and Notes のブランドサイト・app-ads.txt・各アプリのプライバシーポリシー・サポートページを配信する Firebase Hosting サイト(プロジェクト: `keyandnotes-web`)。カスタムドメイン `keyandnotes.com` で配信する。
 
 - ブランドトップページ: https://keyandnotes.com/ (準備中の暫定ページ)
-- app-ads.txt: https://keyandnotes.com/app-ads.txt
+- app-ads.txt: https://keyandnotes.com/app-ads.txt(publisher IDは`kenya.m.amaoto@gmail.com`のAdMobアカウント)
 - Urahack サポート: https://keyandnotes.com/urahack/
 - Urahack Free プライバシーポリシー: https://keyandnotes.com/urahack/free/privacy/
 - Urahack Pro プライバシーポリシー: https://keyandnotes.com/urahack/pro/privacy/
@@ -29,4 +29,4 @@ firebase deploy --only hosting
 
 ## 未照合の項目
 
-`app-ads.txt`の内容はAndroidManifest/Info.plistで確認したpublisher ID(`pub-9463969788142861`)から組み立てた標準形式であり、AdMobコンソールの「アプリ広告掲載」画面に表示される行とは未照合。差異があればコンソール側の表示をそのまま採用する。
+`app-ads.txt`の内容はAdMobコンソールで発行されたApp ID(`pub-8607674600095262`)から組み立てた標準形式であり、AdMobコンソールの「アプリ広告掲載」画面に表示される行とは未照合。差異があればコンソール側の表示をそのまま採用する。
