@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const profileLinks = [
+  { label: "GitHub", href: "https://github.com/" },
+  { label: "Zenn", href: "https://zenn.dev/" },
+  { label: "Twitter / X", href: "https://x.com/" },
+];
+---
+
+<Layout title="Key and Notesについて">
+  <section
+    class="mt-8 mb-12 grid min-h-64 grid-cols-1 gap-4 rounded-[1.4rem] bg-blue p-[clamp(1.1rem,4vw,2rem)] text-white pc:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+    aria-labelledby="about-title"
+  >
+    <h1 class="section-heading" id="about-title">Key and Notesについて</h1>
+    <div>
+      <p>ギターやベースを弾いていると、裏拍を感じながら弾くことや、好きな曲を耳で拾うことに難しさを感じる場面があります。Key and Notesは、そんな日々の練習から出発して、リズムや耳を鍛えるアプリを作る個人開発ブランドです。</p>
+      <p class="mt-[.95rem] flex flex-wrap items-baseline gap-x-[.65rem]">
+        <span class="text-[.875rem]">開発・運営</span><strong>Ken Yamaneko</strong>
+      </p>
+      <ul class="mt-[.35rem] flex list-none flex-wrap gap-x-[1.15rem] gap-y-1 p-0" aria-label="開発者の外部リンク">
+        {
+          profileLinks.map(({ label, href }) => (
+            <li>
+              <a class="underline underline-offset-[.2em] focus-visible:outline-white" href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>

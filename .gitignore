@@ -1,1 +1,8 @@
+node_modules/
+dist/
+.astro/
+.terraform/
+*.tfstate
+*.tfstate.*
 .firebase/
+firebase-debug.log

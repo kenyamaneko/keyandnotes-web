@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+  title: string;
+  heading: string;
+}
+
+const { title, heading } = Astro.props;
+---
+
+<Layout title={title}>
+  <article
+    class="mt-8 mb-12 min-h-64 [&_a]:underline [&_a]:underline-offset-[.2em] [&_h2]:mt-8 [&_h2]:border-b [&_h2]:border-ink [&_h2]:pb-[.3rem] [&_h2]:text-[1.15rem] [&_h2]:font-extrabold [&_li]:mt-1 [&_p]:mt-3 [&_table]:mt-3 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-ink [&_td]:px-[.8rem] [&_td]:py-2 [&_th]:border [&_th]:border-ink [&_th]:px-[.8rem] [&_th]:py-2 [&_th]:text-left [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6"
+  >
+    <h1 class="section-heading">{heading}</h1>
+    <slot />
+  </article>
+</Layout>

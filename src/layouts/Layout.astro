@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const siteName = "Key and Notes";
+const contactUrl = "https://forms.gle/7H5PMr6eF52jc2qi8";
+const { title } = Astro.props;
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Key and Notesは、音とテクノロジーで日々の練習を支えるアプリを作っています。"
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="m-0 bg-paper font-body text-base leading-[1.8] text-ink">
+    <header class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-[.65rem] py-[1.2rem]">
+      <a class="font-display text-[1.2rem] leading-[1.2] font-black tracking-[-.04em]" href="/">Key and Notes</a>
+      <nav
+        class="flex flex-wrap items-center gap-x-[clamp(.8rem,3vw,2rem)] gap-y-[.4rem] text-[.875rem] font-[750]"
+        aria-label="メインナビゲーション"
+      >
+        <a href="/about/">About</a>
+        <details class="products relative">
+          <summary class="cursor-pointer">製品</summary>
+          <ul
+            class="absolute top-full left-0 z-[2] mt-[.45rem] min-w-[8rem] list-none rounded-[.65rem] border-2 border-ink bg-paper p-[.35rem] shadow-[3px_3px_0_var(--color-ink)]"
+          >
+            <li><a class="block px-[.55rem] py-1" href="/urahack/">Urahack</a></li>
+            <li><a class="block px-[.55rem] py-1" href="/mimipi/">mimipi</a></li>
+          </ul>
+        </details>
+        <a href={contactUrl}>お問い合わせ</a>
+        <a href="/privacy/">プライバシーポリシー</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer
+      class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-[.65rem] border-t border-ink py-[1.2rem] text-[.875rem]"
+    >
+      © Key and Notes
+    </footer>
+    <script>
+      const products = document.querySelector<HTMLDetailsElement>(".products")!;
+      const closeProducts = () => {
+        products.open = false;
+      };
+      document.querySelector("header")!.addEventListener("click", (event) => {
+        if ((event.target as Element).closest("a")) closeProducts();
+      });
+      document.addEventListener("click", (event) => {
+        if (!products.contains(event.target as Node)) closeProducts();
+      });
+      products.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && products.open) {
+          closeProducts();
+          products.querySelector("summary")!.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
