@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import UrahackArt from "../components/UrahackArt.astro";
+import MimipiArt from "../components/MimipiArt.astro";
+import { products } from "../data/products";
+
+const news = [
+  { date: "2026-12-05", text: "Key and Notesのブランドサイトを公開しました" },
+  { date: "2026-11-22", text: "耳コピ練習アプリ「mimipi」の開発を始めました" },
+  { date: "2026-11-15", text: "裏拍メトロノーム「Urahack」の開発を始めました" },
+];
+---
+
+<Layout>
+  <section class="mt-2 mb-[clamp(2rem,5vw,3.5rem)]" aria-labelledby="catchcopy">
+    <figure class="overflow-hidden rounded-[1.25rem] border-2 border-ink bg-yellow shadow-[4px_5px_0_var(--color-ink)]">
+      <img
+        class="block aspect-[1.8/1] w-full object-cover object-[center_8%] pc:aspect-[2.4/1]"
+        src="/images/guitar-girl.png"
+        alt="青いエレキギターを弾く人物のイラスト"
+      />
+    </figure>
+    <h1
+      class="mt-[clamp(1.2rem,3vw,2rem)] text-center text-[length:clamp(1.35rem,4vw,2.55rem)] font-black text-blue"
+      id="catchcopy"
+    >
+      弾くのも、聴くのも、もっと楽しく。
+    </h1>
+  </section>
+  <section id="apps" aria-labelledby="apps-title">
+    <h2 class="section-heading mb-[1.15rem]" id="apps-title">練習アプリ</h2>
+    <div class="grid grid-cols-1 gap-5">
+      <ProductCard {...products.urahack}><UrahackArt /></ProductCard>
+      <ProductCard {...products.mimipi}><MimipiArt /></ProductCard>
+    </div>
+  </section>
+  <section id="news" class="mt-[clamp(3rem,7vw,5rem)] mb-12" aria-labelledby="news-title">
+    <h2 class="section-heading mb-[.9rem]" id="news-title">お知らせ</h2>
+    <ul class="m-0 list-none rounded-[1.25rem] border-2 border-ink bg-[#ece8ff] px-[1.15rem] py-1">
+      {
+        news.map(({ date, text }) => (
+          <li class="grid grid-cols-1 gap-x-4 gap-y-[.15rem] py-[.9rem] not-first:border-t not-first:border-[#a99abb] pc:grid-cols-[8rem_1fr]">
+            <time class="text-[.875rem] text-[#534766]" datetime={date}>{date.replaceAll("-", ".")}</time>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

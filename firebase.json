@@ -1,16 +1,51 @@
 {
   "hosting": {
-    "public": "public",
+    "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/urahack/privacy",
+        "destination": "/privacy/#urahack",
+        "type": 301
+      },
+      {
+        "source": "/urahack/privacy/",
+        "destination": "/privacy/#urahack",
+        "type": 301
+      },
+      {
+        "source": "/urahack/free/privacy",
+        "destination": "/privacy/#urahack",
+        "type": 301
+      },
+      {
+        "source": "/urahack/free/privacy/",
+        "destination": "/privacy/#urahack",
+        "type": 301
+      },
+      {
+        "source": "/urahack/pro/privacy",
+        "destination": "/privacy/#urahack",
+        "type": 301
+      },
+      {
+        "source": "/urahack/pro/privacy/",
+        "destination": "/privacy/#urahack",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "/app-ads.txt",
         "headers": [
-          { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          }
         ]
       }
     ]

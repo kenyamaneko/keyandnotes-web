@@ -1,0 +1,36 @@
+---
+import TextPage from "./TextPage.astro";
+
+interface Props {
+  name: string;
+  tagline: string;
+  description: string;
+  artClass: string;
+  artDivider: boolean;
+}
+
+const { name, tagline, description, artClass, artDivider } = Astro.props;
+---
+
+<TextPage title={name} heading={name}>
+  <div class="mt-4 grid grid-cols-1 overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[4px_5px_0_var(--color-ink)] pc:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+    <div class="p-[clamp(1.1rem,4vw,1.8rem)]">
+      <p class="mt-0!">
+        <span class="inline-block rounded-full border border-ink px-[.6rem] py-[.04rem] text-[.875rem] font-[750]">開発中</span>
+      </p>
+      <p class="font-extrabold">{tagline}</p>
+      <p>{description}</p>
+    </div>
+    <div
+      class:list={[
+        "row-start-1 grid min-h-[95px] place-items-center p-4 pc:row-auto pc:min-h-[148px]",
+        artDivider && "border-b-2 border-ink pc:border-b-0 pc:border-l-2",
+        artClass,
+      ]}
+      aria-hidden="true"
+    >
+      <slot name="art" />
+    </div>
+  </div>
+  <slot />
+</TextPage>

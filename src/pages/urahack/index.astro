@@ -1,0 +1,11 @@
+---
+import ProductPage from "../../components/ProductPage.astro";
+import UrahackArt from "../../components/UrahackArt.astro";
+import { products } from "../../data/products";
+
+const { name, tagline, description, artClass, artDivider } = products.urahack;
+---
+
+<ProductPage {...{ name, tagline, description, artClass, artDivider }}>
+  <UrahackArt slot="art" />
+</ProductPage>

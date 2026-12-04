@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #201a31;
+  --color-paper: #fffaf1;
+  --color-blue: #293ab9;
+  --color-lime: #daee87;
+  --color-pink: #ffc0ce;
+  --color-yellow: #ffdf74;
+  --font-body: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --font-display: "Avenir Next", system-ui, sans-serif;
+  --breakpoint-*: initial;
+  --breakpoint-pc: 601px;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 5px;
+  }
+  summary:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+@utility wrap {
+  width: calc(100% - 34px);
+  margin-inline: auto;
+  @media (width >= theme(--breakpoint-pc)) {
+    width: min(100% - 48px, 1100px);
+  }
+}
+
+@utility section-heading {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 850;
+  line-height: 1.35;
+}

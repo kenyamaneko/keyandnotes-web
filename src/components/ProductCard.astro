@@ -1,0 +1,43 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  artClass: string;
+  artDivider: boolean;
+  href: string;
+}
+
+const { id, name, tagline, description, artClass, artDivider, href } = Astro.props;
+---
+
+<article
+  class="grid grid-cols-1 overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[4px_5px_0_var(--color-ink)] pc:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]"
+  aria-labelledby={id}
+>
+  <div class="p-[clamp(1.1rem,4vw,1.8rem)]">
+    <p class="mb-[.6rem]">
+      <span class="inline-block rounded-full border border-ink px-[.6rem] py-[.04rem] text-[.875rem] font-[750]">開発中</span>
+    </p>
+    <h3
+      class="font-display text-[length:clamp(2rem,4.2vw,3rem)] leading-none font-black tracking-[-.065em]"
+      id={id}
+    >
+      <a href={href}>{name}</a>
+    </h3>
+    <p class="mt-3 font-extrabold">{tagline}</p>
+    <p class="mt-[.45rem]">{description}</p>
+    <p class="mt-3 font-extrabold"><a class="underline underline-offset-[.2em]" href={href}>{name}について</a></p>
+  </div>
+  <div
+    class:list={[
+      "row-start-1 grid min-h-[95px] place-items-center p-4 pc:row-auto pc:min-h-[148px]",
+      artDivider && "border-b-2 border-ink pc:border-b-0 pc:border-l-2",
+      artClass,
+    ]}
+    aria-hidden="true"
+  >
+    <slot />
+  </div>
+</article>
