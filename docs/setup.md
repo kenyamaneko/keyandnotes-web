@@ -39,7 +39,7 @@
 
 main へのマージで本番へ配信するため、GitHub Actions が短命トークンで Google Cloud に認証できるようにする。
 
-共通の操作は [keyandnotes-runbooks](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/README.md) の手順書に従う。keyandnotes-runbooks は非公開のリポジトリで、読むには閲覧の権限が要る。手順書の `{{...}}` には、次の表の値を入れる。
+共通の操作は [keyandnotes-runbooks](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/README.md) の手順書に従う。手順書の `{{...}}` には、次の表の値を入れる。
 
 | 手順書の値 | このサイトの値 |
 |---|---|

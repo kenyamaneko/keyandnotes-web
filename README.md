@@ -16,4 +16,4 @@ Key and Notes のブランドサイトと、製品ページ (Urahack・mimipi)�
 
 ## プライバシーポリシーの更新
 
-ポリシーとストア申告の更新が要る変更と、更新して公開する手順は、keyandnotes-runbooks の[プライバシーポリシーの更新と公開](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/web/privacy-policy.md)に従う。keyandnotes-runbooks は非公開のリポジトリで、読むには閲覧の権限が要る。
+ポリシーとストア申告の更新が要る変更と、更新して公開する手順は、keyandnotes-runbooks の[プライバシーポリシーの更新と公開](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/web/privacy-policy.md)に従う。
