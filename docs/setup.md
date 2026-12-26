@@ -39,36 +39,26 @@
 
 main へのマージで本番へ配信するため、GitHub Actions が短命トークンで Google Cloud に認証できるようにする。
 
-1. Terraform がユーザーの認証情報で操作できるようにする。
+共通の操作は [keyandnotes-runbooks](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/README.md) の手順書に従う。手順書の `{{...}}` には、次の表の値を入れる。
 
-   ```sh
-   gcloud auth application-default login
-   ```
+| 手順書の値 | このサイトの値 |
+|---|---|
+| プロジェクト ID | `keyandnotes-web` |
+| 状態ファイル用のバケット名 (バケット名) | `keyandnotes-web-tfstate` |
+| Terraform のバージョン | 1.9 以上 |
+| Terraform のフォルダ | `infra/environments/prod` |
 
-2. 状態ファイル用のバケットを作る。
+始める前に、`keyandnotes-web` のプロジェクトのオーナーで、GitHub のリポジトリの管理者であることを確かめる。
 
-   ```sh
-   gcloud storage buckets create gs://keyandnotes-web-tfstate --project=keyandnotes-web --location=asia-northeast1 --uniform-bucket-level-access --public-access-prevention
-   gcloud storage buckets update gs://keyandnotes-web-tfstate --versioning
-   ```
-
-3. Terraform の管理に必要な API を有効にする。
-
-   ```sh
-   gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com --project=keyandnotes-web
-   ```
-
-4. `infra/environments/prod` で、次を実行する。
-
-   ```sh
-   terraform init
-   terraform apply
-   ```
-
+1. [Google Cloud のプロジェクトの準備](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/google-cloud/project.md)の「gcloud のログインと ADC」を行う。
+   - 想定結果: `Credentials saved to file:` で始まる行が表示される
+2. [Terraform の初回適用と反映](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/google-cloud/terraform.md)の「状態ファイル用バケットの作成」の「リポジトリに `bootstrap` のフォルダがないとき」を行う。
+   - 想定結果: `Updating gs://keyandnotes-web-tfstate/...` と表示される
+3. [Google Cloud のプロジェクトの準備](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/google-cloud/project.md)の「API の有効化」を行う。
+   - 想定結果: エラーが表示されずに終わる
+4. [Terraform の初回適用と反映](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/google-cloud/terraform.md)の「init と apply」を行う。
    - 想定結果: `workload_identity_provider` と `service_account_email` が表示される
-5. 表示された値を、GitHub リポジトリの Actions の変数に登録する。
-
-   | 変数名 | 値 |
-   |---|---|
-   | `WORKLOAD_IDENTITY_PROVIDER` | `workload_identity_provider` の値 |
-   | `DEPLOY_SERVICE_ACCOUNT` | `service_account_email` の値 |
+5. [GitHub の変数とシークレットの登録](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/github/actions-settings.md)の「リポジトリの変数の登録」で、`WORKLOAD_IDENTITY_PROVIDER` に出力の `workload_identity_provider` の値を登録する。
+   - 想定結果: 変数の一覧に `WORKLOAD_IDENTITY_PROVIDER` が表示される
+6. [GitHub の変数とシークレットの登録](https://github.com/kenyamaneko/keyandnotes-runbooks/blob/main/github/actions-settings.md)の「リポジトリの変数の登録」で、`DEPLOY_SERVICE_ACCOUNT` に出力の `service_account_email` の値を登録する。
+   - 想定結果: 変数の一覧に `DEPLOY_SERVICE_ACCOUNT` が表示される
