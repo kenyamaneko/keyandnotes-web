@@ -10,5 +10,6 @@ Key and Notes のブランドサイトと、製品ページ (Urahack・mimipi)�
 |---|---|
 | フロントエンド | Astro |
 | スタイル | Tailwind CSS |
-| インフラ | Firebase Hosting, Google Cloud, Terraform |
+| インフラ | Firebase Hosting, Google Cloud |
+| IaC | Terraform |
 | CI/CD | GitHub Actions |
