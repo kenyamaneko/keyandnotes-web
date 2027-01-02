@@ -2,7 +2,7 @@
 
 ## 概要
 
-Key and Notes のブランドサイトと、製品ページ (Urahack・mimipi)・プライバシーポリシー・app-ads.txt を配信する Firebase Hosting サイト (プロジェクト: `keyandnotes-web`)。カスタムドメイン `keyandnotes.com` で配信する。
+音楽関連のSaaSを提供する Key and Notes のブランドサイト。
 
 ## 技術スタック
 
