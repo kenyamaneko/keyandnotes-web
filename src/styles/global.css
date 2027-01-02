@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #201a31;
-  --color-paper: #fffaf1;
-  --color-blue: #293ab9;
-  --color-lime: #daee87;
-  --color-pink: #ffc0ce;
-  --color-yellow: #ffdf74;
-  --font-body: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
-  --font-display: "Avenir Next", system-ui, sans-serif;
+  --color-ink: #111111;
+  --color-paper: #fbfbfa;
+  --color-soft: #f0f0ee;
+  --color-line: #dcdcd8;
+  --color-muted: #5c5c58;
+  --font-body: "Helvetica Neue", "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
   --breakpoint-*: initial;
   --breakpoint-pc: 601px;
 }
@@ -17,30 +15,57 @@
   :root {
     color-scheme: light;
   }
+  h1,
+  h2,
+  h3,
+  p,
+  dd {
+    word-break: auto-phrase;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   a:hover {
     text-decoration: underline;
-    text-underline-offset: 0.25em;
+    text-underline-offset: 0.3em;
   }
   a:focus-visible,
   summary:focus-visible {
-    outline: 3px solid var(--color-blue);
-    outline-offset: 5px;
-  }
-  summary:focus-visible {
+    outline: 2px solid var(--color-ink);
     outline-offset: 4px;
   }
 }
 
 @utility wrap {
-  width: calc(100% - 34px);
+  width: calc(100% - 40px);
   margin-inline: auto;
   @media (width >= theme(--breakpoint-pc)) {
-    width: min(100% - 48px, 1100px);
+    width: min(100% - 64px, 1080px);
   }
 }
 
+@utility page-title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@utility lead-name {
+  font-size: clamp(1.75rem, 3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
 @utility section-heading {
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 850;
-  line-height: 1.35;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }

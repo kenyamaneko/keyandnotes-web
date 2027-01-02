@@ -1,14 +1,44 @@
 ---
 import "../styles/global.css";
+import BrandMark from "../components/BrandMark.astro";
+import { operator } from "../constants/operator";
+import { productGroups, productsByAudience } from "../constants/products";
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const siteName = "Key and Notes";
-const contactUrl = "https://forms.gle/7H5PMr6eF52jc2qi8";
-const { title } = Astro.props;
+const siteName = operator.tradeName;
+const {
+  title,
+  description = "音楽の聴く・弾く・作るを技術で変える。Key and Notesは、楽器を直す人、整える人、弾く人のために、ソフトウェアを作っています。",
+} = Astro.props;
 const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const isHome = Astro.url.pathname === "/";
+const headerLinks = [
+  { label: "製品", href: "/products/" },
+  { label: "About", href: "/about/" },
+  { label: "お問い合わせ", href: "/contact/" },
+];
+const siteMap = [
+  ...productGroups.map(({ audience, label, href }) => ({
+    label,
+    href,
+    links: productsByAudience[audience].map(({ name, href }) => ({ label: name, href })),
+  })),
+  {
+    label: "About",
+    href: "/about/",
+    links: [
+      { label: "代表メッセージ", href: "/about/message/" },
+      { label: "代表プロフィール", href: "/about/profile/" },
+      { label: "事業者概要", href: "/about/" },
+      { label: "お知らせ", href: "/#news" },
+      { label: "お問い合わせ", href: "/contact/" },
+    ],
+  },
+];
 ---
 
 <!doctype html>
@@ -16,58 +46,43 @@ const pageTitle = title ? `${title} | ${siteName}` : siteName;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Key and Notesは、音とテクノロジーで日々の練習を支えるアプリを作っています。"
-    />
+    <meta name="description" content={description} />
     <title>{pageTitle}</title>
   </head>
-  <body class="m-0 bg-paper font-body text-base leading-[1.8] text-ink">
-    <header class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-[.65rem] py-[1.2rem]">
-      <a class="font-display text-[1.2rem] leading-[1.2] font-black tracking-[-.04em]" href="/">Key and Notes</a>
-      <nav
-        class="flex flex-wrap items-center gap-x-[clamp(.8rem,3vw,2rem)] gap-y-[.4rem] text-[.875rem] font-[750]"
-        aria-label="メインナビゲーション"
-      >
-        <a href="/about/">About</a>
-        <details class="products relative">
-          <summary class="cursor-pointer">製品</summary>
-          <ul
-            class="absolute top-full left-0 z-[2] mt-[.45rem] min-w-[8rem] list-none rounded-[.65rem] border-2 border-ink bg-paper p-[.35rem] shadow-[3px_3px_0_var(--color-ink)]"
-          >
-            <li><a class="block px-[.55rem] py-1" href="/urahack/">Urahack</a></li>
-            <li><a class="block px-[.55rem] py-1" href="/mimipi/">mimipi</a></li>
-          </ul>
-        </details>
-        <a href={contactUrl}>お問い合わせ</a>
-        <a href="/privacy/">プライバシーポリシー</a>
+  <body class="m-0 bg-paper font-body text-base leading-[1.9] text-ink">
+    <header class:list={["wrap flex items-center gap-4 py-4", isHome ? "justify-center" : "justify-between"]}>
+      {
+        !isHome && (
+          <a class="flex items-center gap-2 py-2 text-[.875rem] font-semibold whitespace-nowrap" href="/">
+            <BrandMark class="w-[22px]" />
+            {siteName}
+          </a>
+        )
+      }
+      <nav class="flex gap-x-[clamp(.9rem,3vw,2.4rem)] text-[.8125rem]" aria-label="メインナビゲーション">
+        {headerLinks.map(({ label, href }) => <a class="py-2 whitespace-nowrap" href={href}>{label}</a>)}
       </nav>
     </header>
-    <main class="wrap">
+    <main>
       <slot />
     </main>
-    <footer
-      class="wrap flex flex-wrap items-center justify-between gap-x-5 gap-y-[.65rem] border-t border-ink py-[1.2rem] text-[.875rem]"
-    >
-      © Key and Notes
-    </footer>
-    <script>
-      const products = document.querySelector<HTMLDetailsElement>(".products")!;
-      const closeProducts = () => {
-        products.open = false;
-      };
-      document.querySelector("header")!.addEventListener("click", (event) => {
-        if ((event.target as Element).closest("a")) closeProducts();
-      });
-      document.addEventListener("click", (event) => {
-        if (!products.contains(event.target as Node)) closeProducts();
-      });
-      products.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && products.open) {
-          closeProducts();
-          products.querySelector("summary")!.focus();
+    <footer class="wrap pt-[clamp(4.5rem,10vw,8rem)] pb-10 text-[.875rem]">
+      <nav class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line pt-10 pc:grid-cols-3" aria-label="サイトマップ">
+        {
+          siteMap.map(({ label, href, links }) => (
+            <div>
+              <p class="font-semibold"><a class="inline-block py-1" href={href}>{label}</a></p>
+              <ul class="mt-1 list-none p-0 text-muted">
+                {links.map((link) => <li><a class="inline-block py-1" href={link.href}>{link.label}</a></li>)}
+              </ul>
+            </div>
+          ))
         }
-      });
-    </script>
+      </nav>
+      <div class="mt-14 flex items-center justify-between gap-4 text-[.8125rem]">
+        <p class="flex items-center gap-2"><BrandMark class="w-[22px]" />{siteName}</p>
+        <a class="py-1 text-muted" href="/privacy/">プライバシーポリシー</a>
+      </div>
+    </footer>
   </body>
 </html>

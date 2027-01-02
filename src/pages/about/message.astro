@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import classroom from "../../assets/photos/classroom-pakutaso-47316.jpg";
+import guitarLesson from "../../assets/photos/guitar-lesson-pexels-8190059.jpeg";
+import instrumentAdjustment from "../../assets/photos/instrument-adjustment-pakutaso-31157.jpg";
+import keyboard from "../../assets/photos/keyboard-pexels-10933696.jpeg";
+import twoGuitars from "../../assets/photos/two-guitars-pexels-29852058.jpeg";
+import MessageScene from "../../components/MessageScene.astro";
+import MessageText from "../../components/MessageText.astro";
+import { message } from "../../constants/message";
+import { operator } from "../../constants/operator";
+import Layout from "../../layouts/Layout.astro";
+
+const photoSizes = { widths: [400, 800, 1200], sizes: "(width >= 601px) 50vw, 100vw" };
+---
+
+<Layout title="代表メッセージ" description={`${operator.tradeName}の代表、${operator.name}からのメッセージです。`}>
+  <div class="wrap pt-[clamp(2rem,6vw,4.5rem)]">
+    <h1 class="page-title">代表メッセージ</h1>
+  </div>
+  <div class="wrap mt-[clamp(2rem,5vw,4rem)] grid gap-[clamp(3rem,7vw,5.5rem)]">
+    <MessageScene>
+      <Image slot="photo" src={classroom} alt="" {...photoSizes} />
+      <MessageText paragraphs={message.childhood} />
+    </MessageScene>
+    <MessageScene isPhotoOnRight>
+      <Image slot="photo" src={keyboard} alt="" {...photoSizes} />
+      <MessageText paragraphs={message.encounter} />
+    </MessageScene>
+    <MessageScene>
+      <Image slot="photo" class="object-[50%_62%]" src={twoGuitars} alt="" {...photoSizes} />
+      <MessageText paragraphs={message.band} />
+      <MessageText paragraphs={message.change} />
+    </MessageScene>
+    <MessageScene isPhotoOnRight>
+      <Image slot="photo" src={guitarLesson} alt="" {...photoSizes} />
+      <MessageText paragraphs={message.dream} />
+    </MessageScene>
+    <MessageScene>
+      <Image slot="photo" src={instrumentAdjustment} alt="" {...photoSizes} />
+      <MessageText paragraphs={message.challenge} />
+    </MessageScene>
+    <div class="border-t border-ink pt-[clamp(2.5rem,6vw,4.5rem)]">
+      <MessageText paragraphs={message.purpose} />
+      <div class="mt-[clamp(2.5rem,6vw,4.5rem)]"><MessageText paragraphs={message.closing} /></div>
+      <div class="mt-10 text-right">
+        <p class="text-[.9375rem]">{operator.tradeName} 代表</p>
+        <p class="text-[1.5rem] leading-[1.6] font-medium tracking-[.06em]">{operator.name}</p>
+        <p class="mt-3 text-[.9375rem]"><a class="text-link inline-block py-1" href="/about/profile/">代表プロフィールを見る</a></p>
+      </div>
+    </div>
+  </div>
+</Layout>

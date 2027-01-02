@@ -1,47 +1,41 @@
 ---
+import { Image } from "astro:assets";
+import luthierHoldingGuitar from "../assets/photos/luthier-holding-guitar-pexels-3811835.jpeg";
+import mixingConsole from "../assets/photos/mixing-console-pexels-8132434.jpeg";
+import pianoInBrightRoom from "../assets/photos/piano-in-bright-room-pexels-7570112.jpeg";
+import BrandMark from "../components/BrandMark.astro";
+import { news } from "../constants/news";
+import { operator } from "../constants/operator";
 import Layout from "../layouts/Layout.astro";
-import ProductCard from "../components/ProductCard.astro";
-import UrahackArt from "../components/UrahackArt.astro";
-import MimipiArt from "../components/MimipiArt.astro";
-import { products } from "../data/products";
-
-const news = [
-  { date: "2026-12-05", text: "Key and Notesのブランドサイトを公開しました" },
-  { date: "2026-11-22", text: "耳コピ練習アプリ「mimipi」の開発を始めました" },
-  { date: "2026-11-15", text: "裏拍メトロノーム「Urahack」の開発を始めました" },
-];
 ---
 
 <Layout>
-  <section class="mt-2 mb-[clamp(2rem,5vw,3.5rem)]" aria-labelledby="catchcopy">
-    <figure class="overflow-hidden rounded-[1.25rem] border-2 border-ink bg-yellow shadow-[4px_5px_0_var(--color-ink)]">
-      <img
-        class="block aspect-[1.8/1] w-full object-cover object-[center_8%] pc:aspect-[2.4/1]"
-        src="/images/guitar-girl.png"
-        alt="青いエレキギターを弾く人物のイラスト"
-      />
-    </figure>
-    <h1
-      class="mt-[clamp(1.2rem,3vw,2rem)] text-center text-[length:clamp(1.35rem,4vw,2.55rem)] font-black text-blue"
-      id="catchcopy"
-    >
-      弾くのも、聴くのも、もっと楽しく。
-    </h1>
-  </section>
-  <section id="apps" aria-labelledby="apps-title">
-    <h2 class="section-heading mb-[1.15rem]" id="apps-title">練習アプリ</h2>
-    <div class="grid grid-cols-1 gap-5">
-      <ProductCard {...products.urahack}><UrahackArt /></ProductCard>
-      <ProductCard {...products.mimipi}><MimipiArt /></ProductCard>
-    </div>
-  </section>
-  <section id="news" class="mt-[clamp(3rem,7vw,5rem)] mb-12" aria-labelledby="news-title">
-    <h2 class="section-heading mb-[.9rem]" id="news-title">お知らせ</h2>
-    <ul class="m-0 list-none rounded-[1.25rem] border-2 border-ink bg-[#ece8ff] px-[1.15rem] py-1">
+  <div class="grid h-[66svh] min-h-[22rem] place-content-center justify-items-center pb-[4svh] text-center">
+    <BrandMark class="w-[47px]" />
+    <p class="mt-5 text-[.9375rem] font-semibold">{operator.tradeName}</p>
+    <h1 class="mt-3 text-[length:clamp(1.3rem,2.1vw,1.9rem)] leading-[1.7] font-medium">音楽の聴く・弾く・作るを<br />技術で変える</h1>
+  </div>
+  <Image class="block h-[68svh] w-full object-cover object-[72%_50%] pc:h-[92svh] pc:object-[60%_30%]" src={luthierHoldingGuitar} alt="" widths={[900, 1400, 2000]} sizes="(min-width: 601px) max(100vw, 138svh), max(100vw, 102svh)" loading="eager" fetchpriority="high" />
+  <div class="wrap py-[clamp(5.5rem,13vw,11rem)] text-center">
+    <p class="text-[length:clamp(1.2rem,2.1vw,1.8rem)] leading-[1.9] font-medium">
+      {["楽器を直す人、", "整える人、", "弾く人のために、", "ソフトウェアを", "作っています。"].map((phrase) => <span class="inline-block">{phrase}</span>)}
+    </p>
+    <p class="mt-8 flex justify-center gap-8 text-[.9375rem]">
+      <a class="text-link py-2" href="/products/">製品を見る</a>
+      <a class="text-link py-2" href="/about/message/">代表メッセージ</a>
+    </p>
+  </div>
+  <div class="grid grid-cols-2">
+    <Image class="block aspect-square w-full object-cover object-[45%_50%]" src={mixingConsole} alt="" widths={[400, 800, 1200]} sizes="75vw" />
+    <Image class="block aspect-square w-full object-cover object-[50%_55%]" src={pianoInBrightRoom} alt="" widths={[400, 800, 1200]} sizes="50vw" />
+  </div>
+  <section id="news" class="wrap scroll-mt-6 pt-[clamp(4.5rem,10vw,8rem)]">
+    <h2 class="section-heading mb-5">お知らせ</h2>
+    <ul class="list-none border-t border-line p-0">
       {
         news.map(({ date, text }) => (
-          <li class="grid grid-cols-1 gap-x-4 gap-y-[.15rem] py-[.9rem] not-first:border-t not-first:border-[#a99abb] pc:grid-cols-[8rem_1fr]">
-            <time class="text-[.875rem] text-[#534766]" datetime={date}>{date.replaceAll("-", ".")}</time>
+          <li class="grid grid-cols-1 gap-x-8 border-b border-line py-5 pc:grid-cols-[11rem_minmax(0,1fr)]">
+            <time class="text-muted" datetime={date}>{date.replaceAll("-", ".")}</time>
             <p>{text}</p>
           </li>
         ))

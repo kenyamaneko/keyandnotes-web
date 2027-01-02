@@ -1,11 +1,16 @@
 ---
 import TextPage from "../components/TextPage.astro";
+import TrirhythmPolicy from "../components/TrirhythmPolicy.astro";
 import UrahackPolicy from "../components/UrahackPolicy.astro";
 ---
 
 <TextPage title="プライバシーポリシー" heading="プライバシーポリシー">
   <details id="urahack" class="mt-6 scroll-mt-4" open>
-    <summary class="cursor-pointer font-display text-[1.6rem] leading-[1.3] font-black tracking-[-.04em]">Urahack</summary>
+    <summary class="cursor-pointer text-[1.4rem] leading-[1.5] font-semibold">Urahack</summary>
     <UrahackPolicy />
+  </details>
+  <details id="trirhythm" class="mt-10 scroll-mt-4" open>
+    <summary class="cursor-pointer text-[1.4rem] leading-[1.5] font-semibold">Trirhythm</summary>
+    <TrirhythmPolicy />
   </details>
 </TextPage>

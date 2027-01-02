@@ -1,5 +1,9 @@
+---
+import { operator } from "../constants/operator";
+---
+
 <p>
-  Key and Notes(以下「当方」)が提供するUrahack(iOS / Android)における、利用者情報の取り扱いについて説明します。
+  {operator.tradeName}(以下「当方」)が提供するUrahack(iOS / Android)における、利用者情報の取り扱いについて説明します。
 </p>
 
 <h2>収集する情報</h2>
@@ -67,11 +71,11 @@
 
 <h2>収集した情報の削除</h2>
 
-<p>収集した情報の削除を希望する場合は、<a href="https://forms.gle/7H5PMr6eF52jc2qi8">Googleフォーム</a>から依頼してください。当方が、各サービス提供者に削除を依頼します。</p>
+<p>収集した情報の削除を希望する場合は、<a href={operator.contactFormUrl}>Googleフォーム</a>から依頼してください。当方が、各サービス提供者に削除を依頼します。</p>
 
 <h2>お問い合わせ</h2>
 
-<p>support@keyandnotes.com</p>
+<p>{operator.email}</p>
 
 <h2>改定</h2>
 

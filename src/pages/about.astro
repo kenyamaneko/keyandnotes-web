@@ -1,33 +1,38 @@
 ---
+import FactList from "../components/FactList.astro";
+import { operator } from "../constants/operator";
 import Layout from "../layouts/Layout.astro";
 
-const profileLinks = [
-  { label: "GitHub", href: "https://github.com/" },
-  { label: "Zenn", href: "https://zenn.dev/" },
-  { label: "Twitter / X", href: "https://x.com/" },
+const operatorFacts = [
+  { title: "屋号", text: operator.tradeName },
+  { title: "代表", text: operator.name },
+  { title: "形態", text: "個人事業" },
+  { title: "事業内容", text: "音楽関連業務および音楽練習を支援するソフトウェアの開発・運営" },
+  { title: "所在地", text: "お問い合わせがあれば、速やかにお知らせします。" },
+  { title: "お問い合わせ", text: "3営業日以内にお返事します。" },
+  { title: "メール", text: operator.email, href: `mailto:${operator.email}` },
 ];
 ---
 
-<Layout title="Key and Notesについて">
-  <section
-    class="mt-8 mb-12 grid min-h-64 grid-cols-1 gap-4 rounded-[1.4rem] bg-blue p-[clamp(1.1rem,4vw,2rem)] text-white pc:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
-    aria-labelledby="about-title"
-  >
-    <h1 class="section-heading" id="about-title">Key and Notesについて</h1>
+<Layout title="事業者概要" description={`${operator.tradeName}の事業者概要です。`}>
+  <div class="wrap grid grid-cols-1 gap-x-[clamp(2rem,7vw,6rem)] gap-y-10 pt-[clamp(2rem,6vw,4.5rem)] pc:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
     <div>
-      <p>ギターやベースを弾いていると、裏拍を感じながら弾くことや、好きな曲を耳で拾うことに難しさを感じる場面があります。Key and Notesは、そんな日々の練習から出発して、リズムや耳を鍛えるアプリを作る個人開発ブランドです。</p>
-      <p class="mt-[.95rem] flex flex-wrap items-baseline gap-x-[.65rem]">
-        <span class="text-[.875rem]">開発・運営</span><strong>Ken Yamaneko</strong>
-      </p>
-      <ul class="mt-[.35rem] flex list-none flex-wrap gap-x-[1.15rem] gap-y-1 p-0" aria-label="開発者の外部リンク">
-        {
-          profileLinks.map(({ label, href }) => (
-            <li>
-              <a class="underline underline-offset-[.2em] focus-visible:outline-white" href={href}>{label}</a>
-            </li>
-          ))
-        }
-      </ul>
+      <h1 class="page-title">事業者概要</h1>
+      <p class="mt-[clamp(1.5rem,3vw,2.5rem)] lead-name">{operator.tradeName}</p>
+      <p class="mt-6 leading-[1.8]">音楽の聴く・弾く・作るを技術で変える</p>
     </div>
-  </section>
+    <FactList facts={operatorFacts} />
+  </div>
+  <div class="wrap mt-[clamp(3.5rem,8vw,6rem)] grid grid-cols-1 gap-x-[clamp(2rem,7vw,6rem)] gap-y-12 pc:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section class="border-t border-ink pt-5">
+      <h2 class="section-heading">代表メッセージ</h2>
+      <p class="mt-6 text-[length:clamp(1.25rem,2.1vw,1.5rem)] leading-[1.75] font-medium">音楽に恩返しがしたい</p>
+      <p class="mt-4"><a class="text-link inline-block py-1" href="/about/message/">代表メッセージを読む</a></p>
+    </section>
+    <section class="border-t border-ink pt-5">
+      <h2 class="section-heading">代表プロフィール</h2>
+      <p class="mt-6 text-[length:clamp(1.25rem,2.1vw,1.5rem)] leading-[1.75] font-medium tracking-[.06em]">{operator.name}</p>
+      <p class="mt-4"><a class="text-link inline-block py-1" href="/about/profile/">代表プロフィールを見る</a></p>
+    </section>
+  </div>
 </Layout>

@@ -1,0 +1,21 @@
+---
+import { operator } from "../constants/operator";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="お問い合わせ" description={`${operator.tradeName}へのお問い合わせを受け付けています。`}>
+  <div class="wrap pt-[clamp(2rem,6vw,4.5rem)]">
+    <h1 class="page-title">お問い合わせ</h1>
+    <p class="mt-[clamp(1.5rem,3vw,2.25rem)]">製品についての質問、不具合の連絡、導入の相談を受け付けています。<span class="block">3営業日以内にお返事します。</span></p>
+    <div class="mt-[clamp(3rem,7vw,5rem)] grid grid-cols-1 gap-x-[clamp(2rem,7vw,6rem)] gap-y-12 pc:grid-cols-2">
+      <section class="border-t border-ink pt-5">
+        <h2 class="section-heading">フォーム</h2>
+        <p class="mt-6"><a class="inline-block bg-ink px-8 py-4 text-white" href={operator.contactFormUrl}>お問い合わせフォームを開く</a></p>
+      </section>
+      <section class="border-t border-ink pt-5">
+        <h2 class="section-heading">メール</h2>
+        <p class="mt-6 text-[1.125rem]"><a class="text-link inline-block py-2" href={`mailto:${operator.email}`}>{operator.email}</a></p>
+      </section>
+    </div>
+  </div>
+</Layout>

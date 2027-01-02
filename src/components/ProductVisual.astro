@@ -1,0 +1,21 @@
+---
+import feltkarteCustomer from "../assets/screens/feltkarte-customer.png";
+import fretkarteHome from "../assets/screens/fretkarte-home.png";
+import mimipiPlay from "../assets/screens/mimipi-play.png";
+import type { Product } from "../constants/products";
+import Screen from "./Screen.astro";
+import TrirhythmArt from "./TrirhythmArt.astro";
+import UrahackArt from "./UrahackArt.astro";
+
+interface Props {
+  id: Product["id"];
+}
+
+const { id } = Astro.props;
+---
+
+{id === "fretkarte" && <Screen src={fretkarteHome} alt="受付、見積もり、リペア、引き渡しの工程ごとに、楽器の本数が並んでいる" widths={[480, 800, 1200]} sizes="(width >= 601px) 50vw, 90vw" />}
+{id === "feltkarte" && <Screen src={feltkarteCustomer} alt="2台のピアノに「要案内」のタグと、次の調律の目安の日付が付いている" widths={[240, 412]} sizes="240px" class="w-[240px]!" />}
+{id === "urahack" && <UrahackArt />}
+{id === "trirhythm" && <TrirhythmArt />}
+{id === "mimipi" && <Screen src={mimipiPlay} alt="小節ごとにコードの枠が並び、下の鍵盤を光らせて答えている" widths={[480, 960]} sizes="(width >= 601px) 50vw, 90vw" />}

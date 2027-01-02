@@ -1,11 +1,13 @@
 ---
 import ProductPage from "../../components/ProductPage.astro";
 import UrahackArt from "../../components/UrahackArt.astro";
-import { products } from "../../data/products";
-
-const { name, tagline, description, artClass, artDivider } = products.urahack;
+import { products } from "../../constants/products";
 ---
 
-<ProductPage {...{ name, tagline, description, artClass, artDivider }}>
-  <UrahackArt slot="art" />
+<ProductPage product={products.urahack}>
+  <div slot="hero" class="grid place-items-center"><UrahackArt /></div>
+  <section>
+    <h2 class="section-heading">お客様の情報の扱い</h2>
+    <p class="mt-2">アプリが集める情報と使う目的は、<a class="text-link" href="/privacy/#urahack">Urahackのプライバシーポリシー</a>をご覧ください。</p>
+  </section>
 </ProductPage>

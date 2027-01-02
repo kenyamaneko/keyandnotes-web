@@ -1,0 +1,24 @@
+---
+import Feature from "../../components/Feature.astro";
+import ProductPage from "../../components/ProductPage.astro";
+import Screen from "../../components/Screen.astro";
+import customer from "../../assets/screens/feltkarte-customer.png";
+import dates from "../../assets/screens/feltkarte-dates.png";
+import report from "../../assets/screens/feltkarte-report.png";
+import { products } from "../../constants/products";
+---
+
+<ProductPage product={products.feltkarte}>
+  <Screen slot="hero" src={report} alt="作業報告書。ピアノの点検結果が部位ごとに表になり、対応した症状と様子を見る症状が分かれている" widths={[420, 911]} sizes="(width >= 601px) 420px, 90vw" loading="eager" class="mx-auto max-w-[420px] aspect-[1/1.05] object-cover object-top" />
+  <Feature title="案内するお客様が、ひと目で分かる" description="次の調律の目安が近いピアノに「要案内」のタグが付きます。案内は、LINEかメールで送れます。">
+    <div class="bg-soft py-10"><Screen src={customer} alt="2台のピアノに「要案内」のタグと、次の調律の目安の日付が付いている" widths={[260, 412]} sizes="260px" class="mx-auto w-[260px]!" /></div>
+  </Feature>
+  <Feature title="日時は、お客様が空いている時間から選ぶ" description="お客様は案内のページから、希望の日時を三つまで選べます。調律師が一つを選ぶと、訪問の予定が決まります。">
+    <div class="bg-soft py-10"><Screen src={dates} alt="一週間のカレンダーで、希望の日時が二つ選ばれている" widths={[260, 390]} sizes="260px" class="mx-auto aspect-[1/2] w-[260px]! object-cover object-top" /></div>
+  </Feature>
+  <section>
+    <h2 class="section-heading">公開の予定</h2>
+    <p class="mt-2">FeltKarteは開発中です。料金、利用規約、お客様の情報の扱いは、公開するときに案内します。</p>
+    <p class="mt-2 text-[.875rem] text-muted">画面に出ている店名とお客様の名前は架空です。</p>
+  </section>
+</ProductPage>

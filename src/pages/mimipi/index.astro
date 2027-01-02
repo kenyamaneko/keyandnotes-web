@@ -1,11 +1,14 @@
 ---
 import ProductPage from "../../components/ProductPage.astro";
-import MimipiArt from "../../components/MimipiArt.astro";
-import { products } from "../../data/products";
-
-const { name, tagline, description, artClass, artDivider } = products.mimipi;
+import Screen from "../../components/Screen.astro";
+import play from "../../assets/screens/mimipi-play.png";
+import { products } from "../../constants/products";
 ---
 
-<ProductPage {...{ name, tagline, description, artClass, artDivider }}>
-  <MimipiArt slot="art" />
+<ProductPage product={products.mimipi}>
+  <Screen slot="hero" src={play} alt="小節ごとにコードの枠が並び、下の鍵盤を光らせて答えている" widths={[480, 960]} sizes="(width >= 601px) 48vw, 90vw" loading="eager" />
+  <section>
+    <h2 class="section-heading">公開の予定</h2>
+    <p class="mt-2">みみピは開発中です。公開の日が決まったら、<a class="text-link" href="/#news">お知らせ</a>に載せます。</p>
+  </section>
 </ProductPage>

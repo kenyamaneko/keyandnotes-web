@@ -1,0 +1,14 @@
+---
+interface Props {
+  isPhotoOnRight?: boolean;
+}
+
+const { isPhotoOnRight = false } = Astro.props;
+---
+
+<div class="grid grid-cols-1 items-center gap-x-[clamp(2rem,5vw,4rem)] gap-y-6 pc:grid-cols-2">
+  <div class:list={["[&_img]:block [&_img]:aspect-[4/3] [&_img]:w-full [&_img]:object-cover pc:[&_img]:aspect-square", isPhotoOnRight && "pc:order-2"]}>
+    <slot name="photo" />
+  </div>
+  <div class="grid gap-7"><slot /></div>
+</div>

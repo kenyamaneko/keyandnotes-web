@@ -1,0 +1,21 @@
+---
+import type { MessageParagraph } from "../constants/message";
+
+interface Props {
+  paragraphs: MessageParagraph[];
+}
+
+const { paragraphs } = Astro.props;
+const emphasisClasses = {
+  lead: "text-[length:clamp(1.25rem,2.1vw,1.5rem)] leading-[1.75] font-medium text-balance",
+  catchphrase: "text-[length:clamp(1.35rem,2.8vw,1.9rem)] leading-[1.6] font-semibold",
+};
+---
+
+<div class="grid gap-5 leading-[2.1]">
+  {
+    paragraphs.map(({ lines, emphasis }) => (
+      <p class={emphasis ? emphasisClasses[emphasis] : "text-pretty [line-break:strict] [word-break:normal]"}>{lines.map((line) => <span class="block">{line}</span>)}</p>
+    ))
+  }
+</div>
