@@ -1,0 +1,46 @@
+---
+import OperatorPhoto from "../../components/OperatorPhoto.astro";
+import { operator } from "../../constants/operator";
+import { profile } from "../../constants/profile";
+import Layout from "../../layouts/Layout.astro";
+
+const columnsClass = "grid grid-cols-1 gap-x-[clamp(2rem,7vw,6rem)] pc:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]";
+---
+
+<Layout title="代表プロフィール" description={`${operator.tradeName}の代表、${operator.name}の経歴と資格です。`}>
+  <div class:list={["wrap gap-y-8 pt-[clamp(2rem,6vw,4.5rem)] pc:grid-rows-[auto_1fr]", columnsClass]}>
+    <div>
+      <h1 class="page-title">代表プロフィール</h1>
+      <p class="mt-[clamp(1.5rem,3vw,2.5rem)] lead-name tracking-[.06em]">{operator.name}</p>
+      <p class="mt-2 text-[.9375rem] tracking-[.08em] text-muted">{profile.romanizedName}</p>
+      <p class="mt-6 leading-[1.8]">{operator.tradeName} 代表<br />{operator.occupation}</p>
+    </div>
+    <div class="pc:col-start-2 pc:row-span-2 pc:row-start-1"><OperatorPhoto /></div>
+    <div class="self-end">
+      <p class="leading-[2.1] text-pretty [line-break:strict] [word-break:normal]">{profile.career}</p>
+      <p class="mt-4 -mb-2 flex gap-6 text-[.875rem]">
+        {operator.links.map(({ label, href }) => <a class="text-link py-2" href={href}>{label}</a>)}
+      </p>
+    </div>
+  </div>
+  <div class:list={["wrap mt-[clamp(3.5rem,8vw,6rem)] gap-y-12", columnsClass]}>
+    <section class="border-t border-ink pt-5">
+      <h2 class="section-heading">学歴</h2>
+      <ul class="mt-4 grid gap-3">
+        {
+          profile.education.map(({ school, degree }) => (
+            <li>
+              {school}
+              {degree && <span class="block">{degree}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="border-t border-ink pt-5">
+      <h2 class="section-heading">主な資格・試験</h2>
+      <ul class="mt-4">{profile.qualifications.map((qualification) => <li>{qualification}</li>)}</ul>
+    </section>
+  </div>
+  <p class="wrap mt-[clamp(3rem,6vw,4.5rem)]"><a class="text-link" href="/about/message/">代表メッセージを読む</a></p>
+</Layout>

@@ -1,0 +1,13 @@
+---
+import ProductPage from "../../components/ProductPage.astro";
+import TrirhythmArt from "../../components/TrirhythmArt.astro";
+import { products } from "../../constants/products";
+---
+
+<ProductPage product={products.trirhythm}>
+  <div slot="hero" class="grid place-items-center"><TrirhythmArt /></div>
+  <section>
+    <h2 class="section-heading">お客様の情報の扱い</h2>
+    <p class="mt-2">ハイスコアと設定は端末の中だけに保存し、外部へ送りません。くわしくは<a class="text-link" href="/privacy/#trirhythm">Trirhythmのプライバシーポリシー</a>をご覧ください。</p>
+  </section>
+</ProductPage>

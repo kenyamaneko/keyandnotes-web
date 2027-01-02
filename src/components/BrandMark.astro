@@ -1,0 +1,11 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["block", className]} viewBox="0 0 47 30" fill="currentColor" aria-hidden="true">
+  <path d="M0 0h7v30H0zM10 0h7v18h-7zM20 0h7v30h-7zM30 0h7v18h-7zM40 0h7v30h-7z"></path>
+</svg>

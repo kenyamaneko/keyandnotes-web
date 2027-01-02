@@ -1,0 +1,30 @@
+---
+import Feature from "../../components/Feature.astro";
+import ProductPage from "../../components/ProductPage.astro";
+import Screen from "../../components/Screen.astro";
+import customer from "../../assets/screens/fretkarte-customer.png";
+import home from "../../assets/screens/fretkarte-home.png";
+import repair from "../../assets/screens/fretkarte-repair.png";
+import work from "../../assets/screens/fretkarte-work.png";
+import { products } from "../../constants/products";
+
+const wide = { widths: [480, 800, 1280], sizes: "(width >= 601px) 55vw, 95vw" };
+---
+
+<ProductPage product={products.fretkarte}>
+  <Screen slot="hero" src={work} alt="作業中と作業前の表に、お客様、楽器、作業内容、担当者、完了予定日が並んでいる" {...wide} loading="eager" />
+  <Feature title="預かる本数を決めて、順番に受け取る" description="待っている間、楽器は持ち主の手元に置きます。工房が同時に預かれる本数の上限を決めて、順番が近づいた楽器から受け取れます。">
+    <Screen src={home} alt="受付、見積もり、リペア、引き渡しの工程ごとに楽器が並び、預かっている楽器は合わせて12本と表示されている" {...wide} class="aspect-[2.45/1] object-cover object-top" />
+  </Feature>
+  <Feature title="作業しながら、楽器ごとに記録を残す" description="作業手順、作業メモ、写真、測定値をリペアごとに残します。次に同じ楽器を預かったときに、前回の調整を確かめられます。">
+    <Screen src={repair} alt="今の工程を示す図の下に、使う部品と、済んだ作業手順にチェックの付いた一覧が並んでいる" {...wide} />
+  </Feature>
+  <Feature title="修理の状況を、お客様がスマホで見られる" description="お客様には専用のページのリンクを送ります。作業が終わったことと引き取りの日時を、ログインせずに確かめられます。">
+    <div class="bg-soft py-10"><Screen src={customer} alt="作業が完了したことと、引き取りの日時、お店からのコメントが並んでいる" widths={[260, 520]} sizes="260px" class="mx-auto w-[260px]!" /></div>
+  </Feature>
+  <section>
+    <h2 class="section-heading">公開の予定</h2>
+    <p class="mt-2">FretKarteは開発中です。料金、利用規約、お客様の情報の扱いは、公開するときに製品サイトで案内します。</p>
+    <p class="mt-2 text-[.875rem] text-muted">画面に出ている店名とお客様の名前は架空です。</p>
+  </section>
+</ProductPage>

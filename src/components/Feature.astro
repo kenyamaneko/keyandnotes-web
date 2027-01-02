@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<section class="grid grid-cols-1 items-center gap-x-14 gap-y-5 pc:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+  <div>
+    <h2 class="section-heading">{title}</h2>
+    <p class="mt-3">{description}</p>
+  </div>
+  <slot />
+</section>
